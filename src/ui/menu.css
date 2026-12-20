@@ -643,6 +643,46 @@
   height: 50%;
 }
 
+.menu-github {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: calc(env(safe-area-inset-right, 0px) + 14px);
+  border-radius: 50%;
+  border: 2px solid rgb(207 201 219 / 0.35);
+  background: var(--menu-cap);
+  color: var(--menu-ink);
+  opacity: 0.75;
+  transition:
+    opacity 150ms ease,
+    border-color 150ms ease;
+}
+
+.menu-github:hover,
+.menu-github:focus-visible {
+  opacity: 1;
+  border-color: #52ffc6;
+  outline: none;
+}
+
+.menu-github .menu-icon {
+  width: 52%;
+  height: 52%;
+}
+
+/* A phone's column puts the wordmark against the top corner, so the link waits in the empty one below. */
+@media (pointer: coarse) {
+  .menu-github {
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  }
+}
+
 #app:not([data-app='playing']) .menu-pause {
   display: none;
 }

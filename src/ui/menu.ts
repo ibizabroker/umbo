@@ -13,6 +13,7 @@ const SLIDER_STEPS = 10;
 const isMenu = (state: AppState): state is Extract<AppState, { readonly kind: MenuKind }> =>
   !['playing', 'learning', 'scene', 'film', 'finished', 'crossing'].includes(state.kind);
 const SIDE_PANEL_ROOM_PX = 300;
+const REPO_URL = 'https://github.com/ibizabroker/umbo';
 
 export interface MenuDeps {
   readonly root: HTMLElement;
@@ -249,6 +250,18 @@ export function createMenu({ root, settings: initial, dispatch, hasSave, climb, 
     return header;
   }
 
+  /** The game's source, in a new tab. The arrow keys walk only the menu, so it is for a pointer. */
+  function githubLink(): HTMLElement {
+    const link = el('a', 'menu-github');
+    link.href = REPO_URL;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.tabIndex = -1;
+    link.setAttribute('aria-label', 'Umbo on GitHub');
+    link.innerHTML = iconSvg('github');
+    return link;
+  }
+
   function hints(model: ScreenModel, touch: boolean): HTMLElement {
     const line = el('div', 'menu-hint');
     if (touch) {
@@ -327,6 +340,7 @@ export function createMenu({ root, settings: initial, dispatch, hasSave, climb, 
     column.append(hints(model, touch));
     for (const panel of panels) column.append(panel);
     overlay.append(column);
+    if (kind === 'title') overlay.append(githubLink());
     for (const refresh of refreshers) refresh();
     const start = model.rows.findIndex((row) => row.items.some((i) => i.id === model.start));
     const cameFrom = model.rows.findIndex((row) => row.items.some((i) => (i.kind === 'shelf' || i.kind === 'pill') && i.action.kind === from));
